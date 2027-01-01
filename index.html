@@ -5,6 +5,7 @@
 <title>Mafia, orașul doarme</title>
 <meta name="claude:search" content="Jocul de petrecere Mafia (Werewolf, Vârcolacii) pentru telefon, în română. Un judecător cu voce povestește, adoarme orașul și trezește pe rând mafia, doctorul și detectivul, cu telefonul pe masă. Poți și să dai telefonul din mână în mână sau să joci singur cu boți care acuză, mint și votează. Roluri secrete: mafiot, naș, detectiv, doctor, justițiar, nebun. Afiș din hârtie tăiată în roșu, negru și os, cu un oraș în care se sting ferestrele.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c5202b">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mafia">
@@ -111,7 +112,7 @@ input[type=text],textarea{background:var(--pan);border:0;box-shadow:inset 0 -2px
 .sw{width:54px;height:30px;flex:none;background:var(--pan2);position:relative;transition:background .2s}.sw::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;background:var(--dim);transition:transform .2s,background .2s}[aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{transform:translateX(24px);background:var(--bone)}
 .st{display:flex;align-items:center;flex:none}.st button{width:46px;height:46px;background:var(--pan2);font:400 25px/1 Protest,sans-serif}.st output{min-width:44px;text-align:center;font:400 25px/1 Protest,sans-serif}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.seg button{background:var(--pan);min-height:46px;padding:8px 14px;font-weight:700;flex:1 1 auto}.seg [aria-pressed=true]{background:var(--bone);color:var(--ink)}
-.code{font:400 clamp(70px,23vw,110px)/1 Protest,sans-serif;letter-spacing:.06em;text-align:center;margin:0 0 8px}.qr{width:170px;height:170px;margin:0 auto 12px;background:#fff;padding:9px;display:block}.qr:empty{display:none}.qr svg{width:100%;height:100%;display:block}
+.code{font:400 clamp(70px,23vw,110px)/1 Protest,sans-serif;letter-spacing:.06em;text-align:center;margin:0 0 8px}.qr{width:170px;height:170px;margin:0 auto 12px;background:#fff;padding:0;display:block}.qr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.qr:empty{display:none}.qr svg{width:100%;height:100%;display:block}
 #sheet{position:fixed;inset:0;z-index:20;background:#0b0305d9;display:flex;align-items:flex-end;justify-content:center}#sheet>div{background:var(--ink);width:min(100%,560px);max-height:90%;overflow:auto;overscroll-behavior:contain;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-top:6px solid var(--red);position:relative}
 #sheet h2{padding-right:52px;margin:0 0 12px;font-size:28px}#sheet .cl{position:absolute;right:8px;top:8px}#sheet .stack{display:grid;gap:9px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:30;background:var(--bone);color:var(--ink);padding:10px 16px;font-weight:700;width:max-content;max-width:calc(100% - 32px);box-shadow:0 0 0 4px var(--ink)}
@@ -732,10 +733,10 @@ const SCR = {
   },
 
   /* ==== camera online ==== */
-  net() { return { h: 'Fiecare cu telefonul lui', sub: 'De acasă, cu video, sau în aceeași cameră.', lights: 6, b: `<h2>Numele tău</h2><div class="nm s"><button class="fc" data-a="face" aria-label="Schimbă fața">${avatar(S.face)}</button><input type="text" id="me" data-i="me" maxlength="14" value="${esc(S.me)}" placeholder="Numele tău" autocomplete="off" aria-label="Numele tău"></div><h2>Ai primit un cod?</h2><div style="display:flex;gap:8px"><input type="text" id="code" maxlength="4" value="${esc(S.u.code || '')}" placeholder="4 litere" autocomplete="off" autocapitalize="characters" aria-label="Codul camerei" style="text-transform:uppercase;font-size:24px">${go('joinRoom', N?.busy ? 'Caut…' : 'Intră', '', N?.busy ? 'disabled' : '')}</div>${N?.err ? `<div class="note">${esc(N.err)}</div>` : ''}`, f: go('home', 'Înapoi', 'b', 'style="flex:0 1 120px"') + go('host', 'Creează o cameră', 'w', N?.busy ? 'disabled' : '') }; },
+  net() { return { h: 'Fiecare cu telefonul lui', sub: 'De acasă, cu video, sau în aceeași cameră.', lights: 6, b: `<h2>Numele tău</h2><div class="nm s"><button class="fc" data-a="face" aria-label="Schimbă fața">${avatar(S.face)}</button><input type="text" id="me" data-i="me" maxlength="14" value="${esc(S.me)}" placeholder="Numele tău" autocomplete="off" aria-label="Numele tău"></div><h2>Ai primit un cod?</h2><div style="display:flex;gap:8px"><input type="text" id="code" maxlength="4" value="${esc(S.u.code || '')}" placeholder="4 litere" autocomplete="off" autocapitalize="characters" aria-label="Codul camerei" style="text-transform:uppercase;font-size:24px">${go('joinRoom', N?.busy && N.slow !== 2 ? 'Caut…' : 'Intră', '', N?.busy && N.slow !== 2 ? 'disabled' : '')}</div>${N?.err ? `<div class="note">${esc(N.err)}</div>` : N?.slow ? `<div class="note">${N.slow === 2 ? 'Nu găsesc încă această cameră. Verifică literele. Dacă sunt bune, roagă gazda să deschidă jocul pe ecran: intri singur când apare.' : 'Legătura directă întârzie. Încerc și prin internet, mai durează puțin.'}</div>` : ''}`, f: go('home', 'Înapoi', 'b', 'style="flex:0 1 120px"') + go('host', 'Creează o cameră', 'w', N?.busy ? 'disabled' : '') }; },
   lobby() {
     const L = N.L, h = N.host;
-    return { h: h ? 'Camera ta' : 'Ai intrat', sub: h ? 'Spune codul sau arată pătratul.' : 'Așteptăm gazda să pornească.', lights: L.length, b: `<p class="code">${esc(N.code)}</p>${h ? `<div class="qr" id="qr"></div><div style="display:flex">${go('share', 'Trimite linkul', 'b')}</div><h2>Unde jucați?</h2><div class="seg"><button data-a="home1" data-v="1" aria-pressed="${!!S.o.home}">Fiecare de acasă</button><button data-a="home1" data-v="" aria-pressed="${!S.o.home}">În aceeași cameră</button></div><p class="ln sm">${S.o.home ? 'Vă vedeți și vă auziți pe telefon. Merge cel mai bine până la 8 oameni.' : 'Fără video, ca să nu se audă telefoanele între ele.'}</p>` : ''}<h2>La masă: ${L.length}</h2><div class="pls">${L.map((p, i) => `<div class="pl">${avatar(p.look ?? i)}<span>${esc(p.name)}<small>${p.bot ? 'bot' : p.off ? 's-a deconectat' : i === 0 ? 'gazda' : 'e aici'}</small></span>${h && p.bot ? `<button class="ib" style="margin-left:auto" data-a="unbot" data-v="${esc(p.id)}" aria-label="Scoate botul">${ic('x')}</button>` : ''}</div>`).join('')}</div>${h ? `<div style="display:flex;margin-top:8px">${go('addbot', 'Adaugă un bot', 'b', L.length > 15 ? 'disabled' : '')}</div>${rolesForm()}<p class="ln sm" style="margin-top:12px">Ține pagina deschisă: jocul rulează pe telefonul tău.</p>` : ''}`,
+    return { h: h ? 'Camera ta' : 'Ai intrat', sub: h ? 'Spune codul sau arată pătratul.' : 'Așteptăm gazda să pornească.', lights: L.length, b: `<p class="code">${esc(N.code)}</p>${h ? `<div class="qr" id="qr"></div><div style="display:flex">${go('share', 'Trimite linkul', 'b')}</div><p class="ln sm" style="margin-top:8px">După ce îl trimiți, întoarce-te aici. Prietenii pot intra doar cât ții jocul deschis pe ecran.</p><h2>Unde jucați?</h2><div class="seg"><button data-a="home1" data-v="1" aria-pressed="${!!S.o.home}">Fiecare de acasă</button><button data-a="home1" data-v="" aria-pressed="${!S.o.home}">În aceeași cameră</button></div><p class="ln sm">${S.o.home ? 'Vă vedeți și vă auziți pe telefon. Merge cel mai bine până la 8 oameni.' : 'Fără video, ca să nu se audă telefoanele între ele.'}</p>` : ''}<h2>La masă: ${L.length}</h2><div class="pls">${L.map((p, i) => `<div class="pl">${avatar(p.look ?? i)}<span>${esc(p.name)}<small>${p.bot ? 'bot' : p.off ? 's-a deconectat' : i === 0 ? 'gazda' : 'e aici'}</small></span>${h && p.bot ? `<button class="ib" style="margin-left:auto" data-a="unbot" data-v="${esc(p.id)}" aria-label="Scoate botul">${ic('x')}</button>` : ''}</div>`).join('')}</div>${h ? `<div style="display:flex;margin-top:8px">${go('addbot', 'Adaugă un bot', 'b', L.length > 15 ? 'disabled' : '')}</div>${rolesForm()}<p class="ln sm" style="margin-top:12px">Ține pagina deschisă: jocul rulează pe telefonul tău.</p>` : ''}`,
       f: h ? go('leave', 'Închide', 'b', 'style="flex:0 1 110px"') + go('startNet', L.length < 4 ? `Mai trebuie ${4 - L.length}` : 'Împarte rolurile', '', L.length < 4 ? 'disabled' : '') : go('leave', 'Ieși din cameră', 'b') };
   }
 };
@@ -906,8 +907,8 @@ const send = m => S.mode === 'net' && !N.host ? N.c?.send({ a: m }) : move(S.mod
 const PRE = 'orasul-doarme-', lib = {}, need = (u, ok) => lib[u] ||= new Promise((y, n) => { if (ok()) return y(); const s = document.createElement('script'); s.src = u; s.onload = y; s.onerror = () => { delete lib[u]; n(Error('net')); }; document.head.append(s); });
 const peerLib = () => need(self.LOCAL ? 'peerjs.min.js' : 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', () => self.Peer);
 const token = (() => { let t; try { t = sessionStorage.mafiaTok ||= Math.random().toString(36).slice(2); } catch { t = Math.random().toString(36).slice(2); } return t; })();
-const lobbyMsg = to => ({ l: N.L.map(p => ({ id: p.id, name: p.name, bot: p.bot, look: p.look, off: p.off, cam: !!p.cam, mic: !!p.mic, pid: p.id === 'h' ? N.p.id : p.c?.peer || null })), code: N.code, home: !!N.home, low: S.o.low, you: to?.id });
-const tell = () => { if (!N?.host) return; for (const p of N.L) { if (p.id === 'h') p.pid = N.p.id; else p.pid = p.c?.peer || null; } for (const p of N.L) if (p.c?.open) p.c.send(lobbyMsg(p)); wire(); render(); };
+const lobbyMsg = to => ({ l: N.L.map(p => ({ id: p.id, name: p.name, bot: p.bot, look: p.look, off: p.off, cam: !!p.cam, mic: !!p.mic, pid: p.id === 'h' ? PRE + N.code : p.c?.peer || null })), code: N.code, home: !!N.home, low: S.o.low, you: to?.id });
+const tell = () => { if (!N?.host) return; for (const p of N.L) { if (p.id === 'h') p.pid = PRE + N.code; else p.pid = p.c?.peer || null; } for (const p of N.L) if (p.c?.open) p.c.send(lobbyMsg(p)); wire(); render(); };
 const free = w => { let i = 0; if (Number.isInteger(w) && w >= 0 && w < 16 && !N.L.some(p => p.look === w)) return w; while (N.L.some(p => p.look === i)) i++; return i; };
 const fail = x => { const P = N?.p; J.stop(); stopMedia(); N = { err: x }; try { P?.destroy(); } catch {} S.scr = 'net'; S.g = null; V = null; render(); };
 const ERR = { 'peer-unavailable': 'Nu găsesc camera. Verifică literele și dacă gazda are pagina deschisă.', network: 'Nu ajung la serverul de conectare. Verifică internetul.', 'browser-incompatible': 'Browserul acesta nu poate lega telefoanele între ele. Încearcă în Chrome sau Safari.' };
@@ -915,11 +916,14 @@ async function hostRoom(tries = 0) {
   N = { busy: 1 }; render(); try { await peerLib(); } catch { return fail(ERR.network); }
   const code = [...Array(4)].map(() => E.pick([...'ABCDEFGHJKLMNPRSTUVXZ'])).join(''), p = new Peer(PRE + code, await peerOpt());
   N = { busy: 1, p, code, host: true, home: S.o.home, me: 'h', m: {}, L: [{ id: 'h', name: S.me.trim() || 'Gazda', look: S.face }] };
-  p.on('open', () => { N.busy = 0; S.scr = 'lobby'; S.g = null; awake(true); render(); });
-  p.on('error', e => { if (e.type === 'unavailable-id' && tries < 4) hostRoom(tries + 1); else if (S.scr === 'net') fail(ERR[e.type] || 'N-am putut deschide camera. Mai încearcă o dată.'); });
-  p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { try { p.reconnect(); } catch {} }, 1500); });
+  const open = () => { if (N?.p !== p || !N.busy) return; N.busy = 0; S.scr = 'lobby'; S.g = null; awake(true); render(); }; let bad = '', late = false;
+  const post = hostPost(code, c => sit(c), () => { N?.p === p && (N.postOn = true); if (bad || late) open(); }).catch(() => null); p.on('close', () => (N?.p !== p || p.bye) && post.then(x => x?.close())); post.then(x => { if (N?.p === p) N.post = x; });
+  setTimeout(() => { late = true; if (N?.p !== p || !N.busy) return; if (N.postOn) open(); else if (bad) fail(bad); }, 6000); setTimeout(() => N?.p === p && N.busy && fail(bad || ERR.network), 16000);
+  p.on('open', () => { open(); if (N?.p === p) wire(); });
+  p.on('error', e => { if (N?.p !== p || !N.busy) return; if (e.type === 'unavailable-id' && tries < 4) { p.bye = true; p.destroy(); return hostRoom(tries + 1); } bad = ERR[e.type] || 'N-am putut deschide camera. Mai încearcă o dată.'; if (N.postOn) open(); else if (late) fail(bad); });
+  p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { try { if (p.disconnected && !p.destroyed) p.reconnect(); } catch {} }, N?.fast ? 200 : 2500); });
   p.on('call', ring);
-  p.on('connection', c => {
+  const sit = c => {
     let who = null;
     c.on('data', m => {
       if (!m || N?.p !== p) return;
@@ -929,44 +933,113 @@ async function hostRoom(tries = 0) {
         else if (S.g) { c.send({ err: 'Partida a început deja. Intri la următoarea.' }); return; }
         else if (N.L.length > 15) { c.send({ err: 'Masa e plină: 16 jucători.' }); return; }
         else { let n = String(m.join.name || '').trim().slice(0, 14) || 'Jucător', k = n, i = 2; while (N.L.some(x => x.name === k)) k = `${n} ${i++}`; who = { id: 'n' + Math.random().toString(36).slice(2, 8), name: k, look: free(m.join.look), tok, c }; N.L.push(who); }
-        who.cam = who.mic = false; tell(); if (S.g) { c.send({ v: view(S.g, who.id) }); push(); } snd('tap');
+        if (c.via) c.peer = m.join.pid || null; who.cam = who.mic = false; tell(); if (S.g) { c.send({ v: view(S.g, who.id) }); push(); } snd('tap');
       } else if (m.a && who && S.g) move(who.id, m.a);
+      else if (m.pid && who && c.via) { c.peer = String(m.pid); tell(); }
       else if (m.m && who) { who.cam = !!m.m.cam; who.mic = !!m.m.mic; tell(); }
       else if (m.rel && who && N.L.some(x => x.id === m.rel && x.id !== 'h')) relay(who.id, m.rel);
       else if (m.bye && who) gone(who, true);
     });
     const gone = (w, bye) => { if (N?.p !== p || w.c !== c) return; w.off = true; w.c = null; w.pid = null; w.cam = w.mic = false; if (!S.g) { if (bye) N.L = N.L.filter(x => x !== w); else setTimeout(() => { if (w.off && N?.L && !S.g) { N.L = N.L.filter(x => x !== w); tell(); } }, 15000); tell(); } else { tell(); push(); } };
     c.on('close', () => who && gone(who));
-  });
+  };
+  p.on('connection', sit);
 }
 async function joinRoom(code, again = 0) {
   if (!again) { N = { busy: 1 }; render(); } try { await peerLib(); } catch { return fail(ERR.network); }
   const p = new Peer(await peerOpt()); const was = N; N = { busy: 1, code, p, L: was?.L || [], home: was?.home, low: was?.low, me: was?.me, m: {}, again }; let ok = false; p.on('call', ring);
-  const lost = () => { if (N?.p !== p) return; p.destroy(); if (ok || again) { if ((ok ? 0 : again) < 6) { toast('S-a pierdut legătura. Mă conectez din nou.'); N.p = null; setTimeout(() => { if (N && !N.p && S.scr !== 'home') joinRoom(code, (ok ? 0 : again) + 1); }, 2000); } else fail('Gazda a închis camera sau a pierdut internetul.'); } else fail('Nu m-am putut conecta. Încercați pe același Wi-Fi.'); };
-  const T = setTimeout(() => !ok && lost(), 15000);
-  p.on('error', e => { if (ok && e.type === 'peer-unavailable') return; clearTimeout(T); if (!ok && !again) fail(ERR[e.type] || 'Nu m-am putut conecta. Mai încearcă o dată.'); else lost(); });
-  p.on('open', () => { const c = N.c = p.connect(PRE + code, { reliable: true });
-    c.on('open', () => c.send({ join: { name: S.me, tok: token, look: S.face } }));
+  const lost = () => { if (N?.p !== p) return; clearTimeout(T); clearTimeout(T2); const viaPost = !!N.c?.via; p.bye = true; p.destroy(); N.viaPost = viaPost; if (ok || again) { if ((ok ? 0 : again) < 6) { toast('S-a pierdut legătura. Mă conectez din nou.'); N.p = null; setTimeout(() => { if (N && !N.p && S.scr !== 'home') joinRoom(code, (ok ? 0 : again) + 1); }, 2000); } else fail('Gazda a închis camera sau a pierdut internetul.'); } else fail(why || 'Nu m-am putut conecta. Roagă gazda să deschidă pagina jocului pe ecran, apoi încearcă din nou.'); };
+  /* Întâi legătura directă; dacă nu iese repede, pornește și calea prin internet. Rămâne prima care răspunde. */
+  let why = '', p2 = null; const T = setTimeout(() => !ok && lost(), 45000);
+  const detour = () => { if (p2 || N?.p !== p || N.c?.open) return; N.slow ||= 1; if (S.scr === 'net') render(); p2 = joinPost(code).catch(() => null); p2.then(c => { if (!c) return; if (N?.p !== p || N.c?.open) return c.close(); c.on('open', () => use(c)); }); };
+  const T2 = setTimeout(detour, was?.viaPost ? 0 : 4000);
+  p.on('close', () => { if (N?.p === p && !p.bye) return; clearTimeout(T); clearTimeout(T2); p2?.then(c => c?.close()); });
+  p.on('error', e => { if (N?.p !== p || ok) return; why = ERR[e.type] || why; if (e.type === 'peer-unavailable') N.slow = 2; detour(); if (S.scr === 'net') render(); });
+  p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { try { if (p.disconnected && !p.destroyed) p.reconnect(); } catch {} }, 2500); });
+  p.on('open', () => { if (N?.p !== p) return; if (N.c?.open) { if (N.c.via) N.c.send({ pid: p.id }); wire(); return; } const c = p.connect(PRE + code, { reliable: true }); c.on('open', () => use(c)); });
+  const use = c => { if (N?.p !== p || (N.c && N.c !== c && N.c.open)) return c.close(); N.c = c; if (!c.via) p2?.then(x => x !== c && x?.close());
+    c.send({ join: { name: S.me, tok: token, look: S.face, pid: p.id || null } });
     c.on('data', m => {
-      if (N?.p !== p) return; ok = true; clearTimeout(T); N.busy = 0;
+      if (N?.p !== p || N.c !== c) return; ok = true; clearTimeout(T); N.busy = 0;
       if (m.err) return fail(m.err);
       if (m.end) return fail('Gazda a închis camera.');
       if (m.l) { N.L = m.l; N.me = m.you; if (N.home && !m.home) stopMedia(); N.home = !!m.home; N.low = m.low; tune(); if (M.on) { const i = N.L.find(x => x.id === N.me); if (i && (i.cam !== M.cam || i.mic !== M.mic)) { i.cam = M.cam; i.mic = M.mic; c.send({ m: { cam: M.cam, mic: M.mic } }); } } wire(); if (S.scr !== 'live' || m.back) { S.scr = 'lobby'; V = null; S.u = {}; awake(true); } }
       if (m.v) { const o = V; if (S.scr !== 'live') { S.scr = 'live'; S.u = {}; snd('night'); } see(m.v); if (o && o.phase !== V.phase) { S.u = { known: 1 }; if (V.phase === 'morning') wake(V.morning.dead.length); else if (V.phase === 'verdict') snd('gavel'); else if (V.phase === 'night') snd('night'); else if (V.phase === 'end') snd(ROLES[V.role].team === V.winner ? 'win' : 'lose'); setTimeout(announce); } if (V.n > 1) S.u.known = 1; }
       render();
     });
-    c.on('close', lost);
-  });
+    c.on('close', () => N?.c === c && lost());
+  };
 }
-function leave() { if (N?.host) { for (const p of N.L) p.c?.open && p.c.send({ end: 1 }); } else if (N?.c?.open) N.c.send({ bye: 1 }); const p = N?.p; J.stop(); stopMedia(); N = null; V = null; S.g = null; S.scr = 'home'; clearTimeout(dt); awake(false); setTimeout(() => { try { p?.destroy(); } catch {} }, 300); render(); }
+function leave() { if (N?.host) { for (const p of N.L) p.c?.open && p.c.send({ end: 1 }); } else if (N?.c?.open) N.c.send({ bye: 1 }); const p = N?.p; J.stop(); stopMedia(); N = null; V = null; S.g = null; S.scr = 'home'; clearTimeout(dt); awake(false); setTimeout(() => { try { p?.destroy(); } catch {} }, 700); render(); }
 const link = () => location.href.split('#')[0] + '#' + N.code;
-async function drawQR() { const q = $('#qr'); if (!q || q._c === N.code || !/^http/.test(location.protocol)) return; q._c = N.code; try { await need(self.LOCAL ? 'qrcode.js' : 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', () => self.qrcode); const k = qrcode(0, 'M'); k.addData(link()); k.make(); q.innerHTML = k.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch {} }
+async function drawQR() { const q = $('#qr'); if (!q || q._c === N.code || !/^http/.test(location.protocol)) return; q._c = N.code; try { await need(self.LOCAL ? 'qrcode.js' : 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', () => self.qrcode); const k = qrcode(0, 'M'); k.addData(link()); k.make(); const n = k.getModuleCount(), z = 8, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = (n + 6) * z; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.width); g.fillStyle = '#000'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (k.isDark(y, x)) g.fillRect((x + 3) * z, (y + 3) * z, z, z); q.replaceChildren(c);   /* imagine, nu SVG: modul întunecat din Samsung Internet schimbă culorile din SVG și codul n-ar mai putea fi citit */ } catch {} }
 
+/* noble-secp256k1, licență MIT, (c) 2019 Paul Miller */
+(()=>{var Ot=Object.defineProperty;var Kt=(t,n,e)=>n in t?Ot(t,n,{enumerable:!0,configurable:!0,writable:!0,value:e}):t[n]=e;var R=(t,n,e)=>Kt(t,typeof n!="symbol"?n+"":n,e);var k=Object.freeze,B=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn,N=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n,rt=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,st=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,Nt=k({p:B,n:N,h:1n,a:0n,b:7n,Gx:rt,Gy:st}),m=32,L=t=>t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"&&t.BYTES_PER_ELEMENT===1,h=(t,n,e="")=>{if(L(t)&&(n===void 0||t.length===n))return t;let r=L(t),s=n!==void 0?` of length ${n}`:"",c=r?`length=${t.length}`:`type=${typeof t}`,i=(e?`"${e}" `:"")+"expected Uint8Array"+s+", got "+c;throw r?new RangeError(i):new TypeError(i)},M=(t,n)=>{if(typeof t!="boolean")throw new TypeError(`"${n}" expected boolean, got type=${typeof t}`);return t},Pt=t=>Uint8Array.from(t),C=(t,n,e)=>Pt(h(t,e,n)),ot=(t,n)=>t.toString(16).padStart(n,"0"),Zt=Array.from({length:256},(t,n)=>ot(n,2)),ct=t=>{let n=[],e="";for(let r of h(t))n.push(Zt[r]),n.length===4096&&(e+=n.join(""),n.length=0);return e+n.join("")},it=t=>{let n="hex invalid";if(typeof t!="string")throw new TypeError(n);if(t.length%2||!/^[\da-f]*$/i.test(t))throw new RangeError(n);let e=new Uint8Array(t.length/2);for(let r=0,s=0;r<e.length;r++,s+=2){let c=t.charCodeAt(s),i=t.charCodeAt(s+1);e[r]=((c&15)+(c>>6)*9)*16+(i&15)+(i>>6)*9}return e},q=()=>{let t=globalThis?.crypto?.subtle;if(t)return t;throw new Error("crypto.subtle must be defined, consider polyfill")},O=(...t)=>{let n=0;for(let s of t)n+=h(s).length;let e=new Uint8Array(n),r=0;for(let s of t)e.set(s,r),r+=s.length;return e},$=(t=m)=>{if(typeof t!="number")throw new TypeError('"len" expected number, got '+typeof t);if(!Number.isSafeInteger(t)||t<0)throw new RangeError('"len" expected non-negative safe integer, got '+t);let n=globalThis?.crypto;if(typeof n?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined, consider polyfill");return n.getRandomValues(new Uint8Array(t))},_t=BigInt,P=(t,n,e,r="bad number: out of range")=>{if(typeof t!="bigint")throw new TypeError("bad number: expected bigint, got "+typeof t);if(n<=t&&t<e)return t;throw new RangeError(r)},o=(t,n=B)=>(t%=n)>=0n?t:n+t,I=t=>o(t,N),kt=(t,n)=>{if(t===0n)throw new Error("invert: expected non-zero number");if(n<=1n)throw new Error("invert: expected modulus > 1, got "+n);let e=o(t,n),r=n,s=0n,c=1n;for(;e!==0n;){let a=r/e,u=r-e*a,d=s-c*a;r=e,e=u,s=c,c=d}if(r!==1n)throw new Error("invert: does not exist");return o(s,n)},ft=t=>{let n=Xt[t];if(typeof n!="function")throw new Error("hashes."+t+" not set");return n},Q=(t,n,e)=>h(ft(t)(n,e),m,"digest"),W=async(t,n,e)=>h(await ft(t)(n,e),m,"digest");var H=t=>{if(t instanceof A)return t;throw new TypeError("Point expected")},X="bad point: not on curve",at=t=>o(o(t*t)*t+7n),J=t=>P(t,0n,B),K=t=>P(t,1n,B),ut=t=>P(t,1n,N),Y=t=>!(t&1n),It=t=>Uint8Array.of(Y(t)?2:3),lt=t=>{let n=at(K(t)),e=1n;for(let r=n,s=(B+1n)/4n;s>0n;s>>=1n)s&1n&&(e=e*r%B),r=r*r%B;if(o(e*e)!==n)throw new Error("sqrt invalid");return new A(t,Y(e)?e:o(-e),1n)},x=class x{constructor(n,e,r){R(this,"X");R(this,"Y");R(this,"Z");this.X=J(n),this.Y=K(e),this.Z=J(r),k(this)}static CURVE(){return Nt}static fromAffine(n){let{x:e,y:r}=n;return e===0n&&r===0n?V:new x(e,r,1n)}static fromBytes(n){h(n);let e=n.length,r=n[0],s=_(n,1,33);try{if(e===33&&(r===2||r===3)){let c=lt(s);return r===3?c.negate():c}if(e===65&&r===4)return new x(s,_(n,33,65),1n).assertValidity()}catch{throw new Error(X)}throw new Error(X)}static fromHex(n){return x.fromBytes(it(n))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=H(n);return o(e*a)===o(c*s)&&o(r*a)===o(i*s)}is0(){return this.Z===0n}negate(){return new x(this.X,o(-this.Y),this.Z)}double(){return this.add(this)}add(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=H(n),u=0n,d=7n,f=0n,E=0n,l=0n,Z=o(d*3n),g=o(e*c),w=o(r*i),p=o(s*a),T=o(e+r),y=o(c+i);T=o(T*y),y=o(g+w),T=o(T-y),y=o(e+s);let b=o(c+a);return y=o(y*b),b=o(g+p),y=o(y-b),b=o(r+s),f=o(i+a),b=o(b*f),f=o(w+p),b=o(b-f),l=o(u*y),f=o(Z*p),l=o(f+l),f=o(w-l),l=o(w+l),E=o(f*l),w=o(g+g),w=o(w+g),p=o(u*p),y=o(Z*y),w=o(w+p),p=o(g-p),p=o(u*p),y=o(y+p),g=o(w*y),E=o(E+g),g=o(b*y),f=o(T*f),f=o(f-g),g=o(T*w),l=o(b*l),l=o(l+g),new x(f,E,l)}subtract(n){return this.add(H(n).negate())}multiply(n,e=!0){if(M(e,"safe"),!e&&n===0n)return V;if(ut(n),n===1n)return this;if(this.equals(v))return Ft(n).p;let r=V,s=V,c=this;for(let i=0;e?i<256:n>0n;i++)n&1n?r=r.add(c):e&&(s=s.add(c)),c=c.double(),n>>=1n;return r}multiplyUnsafe(n){return this.multiply(n,!1)}toAffine(){let{X:n,Y:e,Z:r}=this;if(r===0n)return{x:0n,y:0n};if(r===1n)return{x:n,y:e};let s=kt(r,B);if(o(r*s)!==1n)throw new Error("inverse invalid");return{x:o(n*s),y:o(e*s)}}assertValidity(){if(this.is0())throw new RangeError("bad point: ZERO");let{x:n,y:e}=this.toAffine();if(K(n),K(e),o(e*e)!==at(n))throw new RangeError(X);return this}toBytes(n=!0){M(n,"isCompressed");let{x:e,y:r}=this.assertValidity().toAffine(),s=S(e);return n?O(It(r),s):O(Uint8Array.of(4),s,S(r))}toHex(n){return ct(this.toBytes(n))}};R(x,"BASE"),R(x,"ZERO");var A=x,v=new A(rt,st,1n),V=new A(0n,1n,0n);A.BASE=v;A.ZERO=V;var Yt=(t,n,e)=>v.multiply(n,!1).add(t.multiply(e,!1)).assertValidity(),U=t=>_t("0x"+(ct(t)||"0")),_=(t,n,e)=>U(t.subarray(n,e)),S=t=>it(ot(P(t,0n,2n**256n),m*2)),j=t=>{let n=U(h(t,m,"secret key"));return P(n,1n,N,"invalid secret key: outside of range")};var yt=(t,n=!0)=>v.multiply(j(t)).toBytes(n),jt=t=>{try{return!!j(t)}catch{return!1}},Ht=(t,n)=>{n!==void 0&&M(n,"isCompressed");try{let e=t.length;return n===!0&&e!==33||n===!1&&e!==65?!1:!!A.fromBytes(t)}catch{return!1}};var tt="SHA-256",Xt={hmacSha256Async:async(t,n)=>{h(t,void 0,"key");let e=q(),r=C(n,"message");try{let s={name:"HMAC",hash:tt,length:t.length*8},c=await e.importKey("raw",t,s,!1,["sign"]);return new Uint8Array(await e.sign("HMAC",c,r))}finally{r.fill(0)}},hmacSha256:void 0,sha256Async:async t=>new Uint8Array(await q().digest(tt,h(t,void 0,"message"))),sha256:void 0};var ht=(t,n,e=!0)=>A.fromBytes(n).multiply(j(t)).toBytes(e),dt=t=>{if(t=t===void 0?$(48):t,h(t),t.length<48||t.length>1024)throw new RangeError("expected 48-1024b");let n=o(U(t),N-1n);return S(n+1n)},Mt=t=>n=>{let e=dt(n);return{secretKey:e,publicKey:t(e)}};var gt=k({isValidSecretKey:jt,isValidPublicKey:Ht,randomSecretKey:dt}),wt=t=>Uint8Array.from("BIP0340/"+t,n=>n.charCodeAt(0)),G=(t,...n)=>{let e=Q("sha256",wt(t));return Q("sha256",O(e,e,...n))},z=(t,...n)=>W("sha256Async",wt(t)).then(e=>W("sha256Async",O(e,e,...n))),D=t=>{let n=j(t),e=v.multiply(n),{x:r,y:s}=e.assertValidity().toAffine(),c=Y(s)?n:I(-n),i=S(r);return{d:c,px:i}},F=t=>I(U(t)),pt=(...t)=>F(G("challenge",...t)),mt=async(...t)=>F(await z("challenge",...t)),bt=t=>D(t).px,Ct=Mt(bt),At=(t,n,e)=>{let r=C(t,"message"),{px:s,d:c}=D(n);return{m:r,px:s,d:c,a:C(e,"auxRand",m)}},Et=t=>{let n=F(t);if(n===0n)throw new Error("sign failed: k is zero");let{px:e,d:r}=D(S(n));return{rx:e,k:r}},xt=(t,n,e,r)=>O(n,S(I(t+e*r))),St="invalid signature produced",Gt=(t,n,e=$(m))=>{let{m:r,px:s,d:c,a:i}=At(t,n,e),a=S(c^U(G("aux",i))),{rx:u,k:d}=Et(G("nonce",a,s,r)),f=xt(d,u,pt(u,s,r),c);if(!vt(f,r,s))throw new Error(St);return f},zt=async(t,n,e=$(m))=>{let{m:r,px:s,d:c,a:i}=At(t,n,e),a=S(c^U(await z("aux",i))),{rx:u,k:d}=Et(await z("nonce",a,s,r)),f=xt(d,u,await mt(u,s,r),c);if(!await Ut(f,r,s))throw new Error(St);return f},$t=(t,n)=>t instanceof Promise?t.then(n):n(t),Bt=(t,n,e,r)=>{let s=h(t,64,"signature"),c=h(n,void 0,"message"),i=h(e,m,"publicKey"),a,u,d,f;try{let E=U(i);a=lt(E),u=K(_(s,0,m)),d=ut(_(s,m,64)),f=O(S(u),i,c)}catch{return!1}return $t(r(f),E=>{try{let{x:l,y:Z}=Yt(a,d,I(-E)).toAffine();return!(!Y(Z)||l!==u)}catch{return!1}})},vt=(t,n,e)=>Bt(t,n,e,pt),Ut=async(t,n,e)=>Bt(t,n,e,mt),Tt=k({keygen:Ct,getPublicKey:bt,sign:Gt,verify:vt,signAsync:zt,verifyAsync:Ut}),Dt=()=>{let t=[],n=v,e=n;for(let r=0;r<33;r++){e=n,t.push(e);for(let s=1;s<128;s++)e=e.add(n),t.push(e);n=e.double()}return t},nt,et=(t,n)=>{let e=n.negate();return t?e:n},Ft=t=>{let n=nt||(nt=Dt()),e=V,r=v;for(let s=0;s<33;s++){let c=Number(t&255n);t>>=8n,c>128&&(c-=256,t+=1n);let i=s*128,a=i+Math.abs(c)-1,u=s%2!==0,d=c<0;c===0?r=r.add(et(u,n[i])):e=e.add(et(d,n[a]))}if(t!==0n)throw new Error("invalid wnaf");return{p:e,f:r}};var Rt=t=>Array.from(t,n=>n.toString(16).padStart(2,"0")).join(""),Vt=t=>Uint8Array.from(t.match(/../g),n=>parseInt(n,16));self.Sec={key:()=>{let t=gt.randomSecretKey();return{k:t,pub:Rt(yt(t,!0).slice(1))}},sign:async(t,n)=>Rt(await Tt.signAsync(Vt(t),n)),shared:(t,n)=>ht(t,Vt("02"+n),!0).slice(1)};})();
+/*! Bundled license information:
+
+@noble/secp256k1/index.js:
+  (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/
+/* ---- a doua cale: când telefoanele nu se pot lega direct, mesajele jocului trec criptate prin servere publice de mesaje (Nostr) ---- */
+const POSTS = self.POST_OPT || ['wss://relay.primal.net', 'wss://relay.snort.social', 'wss://offchain.pub', 'wss://nos.lol', 'wss://nostr.mom'], KIND = 25333;
+const TE = new TextEncoder(), TD = new TextDecoder(), hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''), sha = x => crypto.subtle.digest('SHA-256', typeof x === 'string' ? TE.encode(x) : x);
+const b64 = b => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); }, unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let skew = null;      // serverele refuză mesaje de la telefoane cu ceasul greșit, deci luăm ora de la pagină
+const clockOf = async () => { if (skew == null) { skew = 0; try { const d = Date.parse((await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' })).headers.get('date')); if (d && Math.abs(d - Date.now()) > 15000) skew = d - Date.now(); } catch {} } return skew; };
+
+/* Un abonament la un subiect, pe toate serverele deodată; un mesaj primit de mai multe ori se ia o singură dată. */
+function wire2(me, topic, on) {
+  const W = POSTS.map(u => ({ u, n: 0 })), got = new Set; let off = false;
+  const link = s => { if (off) return; let w; try { w = s.w = new WebSocket(s.u); } catch { return; }
+    w.onopen = () => { s.n = 0; w.send(JSON.stringify(['REQ', 'm', { kinds: [KIND], '#x': [topic] }])); s.up = true; on(null, null, s); };
+    w.onmessage = e => { if (s.w !== w) return; let d; try { d = JSON.parse(e.data); } catch { return; } const v = d[0] === 'EVENT' && d[2]; if (!v || got.has(v.id) || v.pubkey === me.pub) return; got.add(v.id); if (got.size > 3000) got.clear(); on(v.pubkey, v.content, s); };
+    w.onclose = w.onerror = () => { if (s.w !== w) return; s.up = false; s.w = null; w.onclose = null; try { w.close(); } catch {} if (!off) setTimeout(() => !s.w && link(s), Math.min(12000, 800 * 2 ** s.n++)); }; };
+  clockOf().then(() => W.forEach(link));
+  return { up: () => W.some(s => s.up),
+    async pub(x, content, best) { const e = { pubkey: me.pub, created_at: Math.floor((Date.now() + skew) / 1000), kind: KIND, tags: [['x', x]], content }; e.id = hex(await sha(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))); e.sig = await Sec.sign(e.id, me.k);
+      let L = W.filter(s => s.up); const B = best ? L.filter(s => best.has(s)).slice(0, 2) : []; if (B.length) L = B; const t = JSON.stringify(['EVENT', e]); for (const s of L) try { s.w.send(t); } catch {} },
+    wake() { for (const s of W) { const w = s.w; s.w = null; s.up = false; s.n = 0; if (w) { w.onclose = w.onerror = null; try { w.close(); } catch {} } link(s); } },
+    close() { off = true; for (const s of W) try { s.w?.close(); } catch {} } };
+}
+/* O legătură care arată la fel ca una directă: mesajele ajung toate și în ordine, chiar dacă un server pierde unul. */
+function pipe(out, key) {
+  const L = {}, q = [], hold = {}, best = new Set; let sn = 0, rn = 0, seen = Date.now(), last = 0, ack = false, dead = false, fl = 0;
+  const c = { open: false, via: 'post', peer: null, best, on(e, f) { (L[e] ||= []).push(f); return c; }, emit(e, x) { for (const f of L[e] || []) f(x); },
+    send(d) { if (dead) return; if (d.v || (d.l && !d.back)) for (const m of q) if (d.v ? m.d?.v : m.d?.l && !m.d.back) m.d = 0; q.push({ s: ++sn, d, t: 0 }); if (d.bye || d.end) for (const t of [0, 210, 420]) setTimeout(() => { for (const m of q) m.t = Math.min(m.t, 1); flush(); }, t); else if (d.join) flush(); else soon(); },
+    close() { if (dead) return; dead = true; c.open = false; clearInterval(iv); setTimeout(() => c.emit('close')); },
+    async got(s, x) { let m; try { const b = unb(x); m = JSON.parse(TD.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, await key, b.subarray(12)))); } catch { return; } if (dead) return;
+      best.delete(s); best.add(s); if (best.size > 2) best.delete(best.values().next().value); seen = Date.now(); while (q[0] && q[0].s <= m.a) q.shift();
+      for (const [k, d] of m.m || []) { if (k > rn) hold[k] = { d }; ack = true; } while (hold[rn + 1]) { const d = hold[++rn].d; delete hold[rn]; if (d) c.emit('data', d); } if (ack) soon(); } };
+  const soon = () => { fl ||= setTimeout(flush, 160); };
+  async function flush() { clearTimeout(fl); fl = 0; if (dead) return; const now = Date.now(), m = q.filter(x => now - x.t > 2400).slice(0, 12), again = m.some(x => x.t); for (const x of m) x.t = now; if (!m.length && !ack && now - last < 7000) return; ack = false; last = now;
+    const iv = crypto.getRandomValues(new Uint8Array(12)), e = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key, TE.encode(JSON.stringify({ a: rn, m: m.map(x => [x.s, x.d]) })))), b = new Uint8Array(12 + e.length); b.set(iv); b.set(e, 12); out(b64(b), again ? null : best); }
+  const iv = setInterval(() => { if (Date.now() - seen > 40000) return c.close(); flush(); }, 1000);
+  return c;
+}
+const pairKey = async (me, pub) => crypto.subtle.importKey('raw', await sha(Sec.shared(me.k, pub)), 'AES-GCM', false, ['encrypt', 'decrypt']);
+const canPost = () => !!(self.crypto?.subtle && self.WebSocket);
+/* Gazda ascultă la subiectul camerei; fiecare invitat are subiectul lui. */
+async function hostPost(code, sit, ready) {
+  if (!canPost()) return null; const me = Sec.key(), C = {}, topic = hex(await sha(PRE + code)).slice(0, 40);
+  const w = wire2(me, topic, (from, x, s) => { if (!from) return ready(); let c = C[from];
+    if (x === '1') { if (!c || !c.live) { c = C[from] = pipe((t, b) => w.pub(from.slice(0, 40), t, b), pairKey(me, from)); c.open = c.live = true; c.on('close', () => c.live = false); sit(c); } c.best.add(s); w.pub(from.slice(0, 40), '2'); } else c?.got(s, x); });
+  return { ...w, close() { for (const k in C) C[k].close(); w.close(); } };
+}
+async function joinPost(code) {
+  if (!canPost()) return null; const me = Sec.key(), topic = hex(await sha(PRE + code)).slice(0, 40); let host = '', c, t;
+  const w = wire2(me, me.pub.slice(0, 40), (from, x, s) => { if (!from) return w2.hi(); if (x === '2' && !host) { host = from; clearInterval(t); kk(pairKey(me, from)); c.best.add(s); c.open = true; c.emit('open'); } else if (from === host && x !== '2') c.got(s, x); });
+  let kk; const key = new Promise(y => kk = y), w2 = { hi: () => !host && w.pub(topic, '1') };
+  c = pipe((x, b) => host && w.pub(topic, x, b), key); t = setInterval(w2.hi, 1800); const end = c.close; c.close = () => { clearInterval(t); end(); setTimeout(w.close, 600); }; c.up = w.up; c.wake = w.wake; return c;
+}
 /* ---- video și microfon, ca la HOME FIT AI: camera din browser și legături directe PeerJS ---- */
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
 let iceRead = false;
 /* releu.json (opțional, lângă pagină) adaugă un server TURN pentru rețelele care nu lasă legătura directă. */
-const peerOpt = async () => { if (self.LOCAL && !iceRead) { iceRead = true; try { const r = await fetch('releu.json'), j = r.ok ? await r.json() : {}; if (Array.isArray(j.iceServers)) ICE.push(...j.iceServers); } catch {} } return self.PEER_OPT || { config: { iceServers: ICE } }; };
+const peerOpt = async () => { if (self.LOCAL && !iceRead) { iceRead = true; try { const r = await fetch('releu.json'), j = r.ok ? await r.json() : {}; if (Array.isArray(j.iceServers)) ICE.push(...j.iceServers); } catch {} } if (self.PEER_OPT) return self.PEER_OPT; const turn = await relayIce().catch(() => null); return { config: { iceServers: turn ? [...ICE, turn] : ICE } }; };
+/* Open Relay (metered.ca): server TURN public și gratuit, cu secretul publicat de ei pentru oricine; îl folosim doar când legătura directă nu iese. Imaginea și sunetul rămân criptate între telefoane. */
+async function relayIce() { if (!self.crypto?.subtle) return null; await clockOf(); const u = String(Math.floor((Date.now() + skew) / 1000) + 21600), k = await crypto.subtle.importKey('raw', TE.encode('openrelayprojectsecret'), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']), h = 'staticauth.openrelay.metered.ca';
+  return { urls: [`turn:${h}:80`, `turn:${h}:443?transport=tcp`, `turns:${h}:443?transport=tcp`], username: u, credential: b64(new Uint8Array(await crypto.subtle.sign('HMAC', k, TE.encode(u)))) }; }
 const M = { on: false, busy: false, cam: false, mic: false, v: null, a: null, err: '', an: null };
 const vids = {}, tiles = {}; let dummy = null;
 /* Legăturile se fac o singură dată, cu o imagine goală; camera și microfonul se pun și se scot fără a le reface. */
@@ -1002,6 +1075,7 @@ function wire() {
   if (!N.home) { for (const id in N.m) drop(id); return; }
   for (const id in N.m) if (!N.L.some(p => p.id === id && p.pid === N.m[id].pid)) drop(id);
   N.pend = N.pend.filter(c => { const p = N.L.find(p => p.id === c.metadata.id && (p.pid === c.peer || (c.metadata.via === 'h' && c.peer === N.L[0].pid))); if (!p) return Date.now() - c.at < 15000; if (c.metadata.via) { c.answer(); hook(p, c, 9, true); } else { c.answer(blank()); hook(p, c, 0); } return false; });
+  if (N.p.disconnected || N.p.destroyed) return;
   for (const p of N.L) if (!p.bot && p.id !== N.me && p.pid && !p.off && !N.m[p.id] && N.me > p.id) dial(p, 0);
 }
 const ring = c => { if (!c.metadata?.id || !N) return; c.at = Date.now(); (N.pend ||= []).push(c); wire(); };
@@ -1009,11 +1083,11 @@ const dial = (p, n) => { const c = N.p.call(p.pid, blank(), { metadata: { id: N.
 function drop(id) { const m = N.m[id]; delete N.m[id]; clearTimeout(m.t); try { m.c.close(); } catch {} if (vids[id]) vids[id].srcObject = null; }
 function hook(p, c, n, via) {
   const id = p.id; if (N.m[id]) drop(id); const room = N, m = N.m[id] = { c, pid: p.pid, n, via, pc: c.peerConnection, ok: false, st: null };
-  const lost = () => { if (N !== room || N.m[id] !== m) return; drop(id); cams(); if (N.me < id || via) return;
+  const lost = () => { if (N !== room || N.m[id] !== m) return; if (!m.ok) (N.bad ||= {})[id] = (N.bad[id] || 0) + 1; drop(id); cams(); if (N.me < id || via) return;
     setTimeout(() => { const q = N === room && N.L.find(x => x.id === id && x.pid && !x.off); if (!q || N.m[id] || !N.home) return; if (n < 1) dial(q, n + 1); else if (!N.host && id !== 'h' && N.c?.open) N.c.send({ rel: id }); else setTimeout(() => N === room && !N.m[id] && wire(), 20000); }, 900 * (n + 1)); };
   m.t = setTimeout(() => !m.ok && lost(), 9000);
   c.on('stream', s => { if (N?.m?.[id] !== m) return; m.st = s; if (vid(id).srcObject !== s) vid(id).srcObject = s; playAll(); cams(); relays(); });
-  m.pc?.addEventListener('connectionstatechange', () => { const k = m.pc.connectionState; if (k === 'connected') { m.ok = true; gate(); cams(); } else if (k === 'failed') lost(); });
+  m.pc?.addEventListener('connectionstatechange', () => { const k = m.pc.connectionState; if (k === 'connected') { m.ok = true; if (N?.bad) N.bad[id] = 0; gate(); cams(); } else if (k === 'failed') lost(); });
   c.on('close', lost); c.on('error', lost); gate();
 }
 /* Doi jucători care nu ajung direct unul la altul se văd prin gazdă, care aplică aceeași regulă. */
@@ -1042,7 +1116,7 @@ function cams() {
     let t = tiles[p.id]; if (!t) { t = tiles[p.id] = document.createElement('button'); t.className = 'cam'; t.dataset.a = 'tile'; t.dataset.v = p.id; t.innerHTML = '<span class="fa"></span><b></b><i></i>'; }
     const f = flag(p.id), mine = p.id === N.me, m = N.m?.[p.id], dead = live && !p.alive, see = mine ? M.cam && !!M.v : !!f.cam && !!m?.st && allow(p.id, N.me);
     set(t.querySelector('.fa'), avatar(p.look ?? 0, dead)); const nmx = mine && document.body.classList.contains('kb') ? 'Tu' : p.name + (mine ? ' (tu)' : ''); if (t.children[t.children.length - 2].textContent !== nmx) t.querySelector('b').textContent = nmx;
-    const note = f.bot ? 'bot' : f.off ? 'deconectat' : !mine && !m?.ok ? 'se leagă…' : dead && !allow(p.id, N.me) ? 'a ieșit' : !f.mic && (mine ? M.on : f.cam) ? 'fără sunet' : ''; if (t.querySelector('i').textContent !== note) t.querySelector('i').textContent = note;
+    const note = f.bot ? 'bot' : f.off ? 'deconectat' : !mine && !m?.ok ? (N.bad?.[p.id] > 1 || !p.pid && !flag(p.id).pid ? 'fără video' : 'se leagă…') : dead && !allow(p.id, N.me) ? 'a ieșit' : !f.mic && (mine ? M.on : f.cam) ? 'fără sunet' : ''; if (t.querySelector('i').textContent !== note) t.querySelector('i').textContent = note;
     const v = see ? vid(p.id) : null, had = t.querySelector('video'); if (v && had !== v) { had?.remove(); t.prepend(v); v.play().catch(() => {}); } else if (!v && had) had.remove();
     t.classList.toggle('me', mine); t.classList.toggle('dead', !!dead); t.classList.toggle('on', !!vote && S.u.sel === p.id); t.classList.toggle('pick', !!vote && !mine && !dead); t.classList.toggle('big', N.big === p.id && !vote);
   }
@@ -1063,7 +1137,7 @@ document.addEventListener('click', () => { if (N?.m) playAll(); });
 /* ---- atingeri ---- */
 const toggleSel = v => { S.u.sel = S.u.sel === v ? null : v; if (S.u.step !== 'tbl') snd('tap'); render(); };   // noaptea, pe masă, atingerile sunt mute
 const ACT = {
-  home() { S.scr = 'home'; render(); }, setup() { S.scr = 'setup'; S.g = null; V = null; render(); },
+  home() { if (N && S.scr === 'net') return leave(); S.scr = 'home'; render(); }, setup() { S.scr = 'setup'; S.g = null; V = null; render(); },
   mode(v) { S.mode = v; S.g = null; S.scr = v === 'net' ? 'net' : 'setup'; S.u = {}; N = null; if (S.voice) J.load(); render(); scrollTo(0, 0); },
   resume() { S.scr = S.mode === 'pass' ? 'pass' : 'live'; awake(true); calm(); S.mode === 'pass' ? render() : push(); },
   sound() { S.snd = !S.snd; snd('day'); render(); if (!$('#sheet').hidden) ACT.menu(); }, rules() { sheet(RULES()); }, close() { sheet(); },
@@ -1096,7 +1170,7 @@ const ACT = {
   claimX(v) { sheet(); send({ k: 'claim', r: 'detectiv', t: v.slice(1), m: v[0] === '1' }); }, claimR(v) { sheet(); send({ k: 'claim', r: v }); },
   say() { const e = $('#chat'), x = e.value.trim(); if (x) { e.value = ''; grow(); S.u.end = 1; send({ k: 'say', x }); } },
   skip() { const g = S.g; let i = 0; clearTimeout(dt); while (g.phase !== 'end' && i++ < 400) { if (g.phase === 'night') E.resolveNight(g); else if (g.phase === 'day') { let k = 0; while (k++ < 40 && E.talk(g)); E.vote(g); } else if (g.phase === 'vote') E.resolveVote(g); else E.next(g); } snd(g.winner === 'm' ? 'lose' : 'win'); S.u.rev = 99; push(); announce(); },
-  host() { hostRoom(); }, joinRoom() { const c = $('#code').value.trim().toUpperCase(); S.u.code = c; if (c.length !== 4) return toast('Codul are 4 litere.'); joinRoom(c); },
+  host() { hostRoom(); }, joinRoom() { const c = $('#code').value.trim().toUpperCase(); S.u.code = c; if (c.length !== 4) return toast('Codul are 4 litere.'); const p = N?.p; if (p) { p.bye = true; N = null; try { p.destroy(); } catch {} } joinRoom(c); },
   addbot() { const n = BOTS.find(b => !N.L.some(p => p.name === b)); if (n && N.L.length < 16) N.L.push({ id: 'b' + Math.random().toString(36).slice(2, 7), name: n, bot: true, look: free(FACE[n]) }); tell(); }, unbot(v) { N.L = N.L.filter(p => p.id !== v); tell(); },
   media() { startMedia(); }, mic() { M.mic = !M.mic; flags(); }, cam() { M.cam = !M.cam; flags(); },
   tile(v) { const t = S.scr === 'live' && V.P.find(p => p.id === v); if (t && V.phase === 'vote' && V.alive && !V.acted) { if (t.alive && v !== N.me) toggleSel(v); return; } N.big = N.big === v ? null : v; cams(); },
@@ -1108,7 +1182,9 @@ const ACT = {
 document.addEventListener('click', e => { if (e.target.id === 'sheet') return sheet(); const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a]?.(b.dataset.v); });
 document.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'name') S.names[+t.dataset.v] = t.value; if (k === 'me') S.me = t.value; if (t.id === 'code') S.u.code = t.value; if (t.id === 'chat') { if (/\n/.test(t.value)) t.value = t.value.replace(/\s*\n\s*/g, ' '); grow(); } if (k) save(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(); if (e.key === 'Enter') { if (e.target.id === 'chat') { if (!e.isComposing) { e.preventDefault(); ACT.say(); } } else if (e.target.id === 'code') ACT.joinRoom(); else if (e.target.dataset.i === 'name') { const n = $('#n' + (+e.target.dataset.v + 1)); n ? n.focus() : e.target.blur(); } else if (e.target.dataset.i) e.target.blur(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.scr === 'pass' || S.scr === 'live' || S.scr === 'lobby')) awake(true); });
+let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); return; } if (S.scr === 'pass' || S.scr === 'live' || S.scr === 'lobby') awake(true); if (S.mode === 'net') back(); });
+/* Întors din altă aplicație: telefonul poate fi tăiat de la servere fără să afle, deci le deschidem din nou. */
+function back() { const p = N?.p; if (!p || p.destroyed) return; const long = Date.now() - hid > 8000; if (long) { (N.host ? N.post : N.c?.via && N.c)?.wake?.(); if (N.host && !p.disconnected && !N.busy) { N.fast = true; try { p.disconnect(); } catch {} setTimeout(() => N && (N.fast = false), 400); return; } } if (p.disconnected) try { p.reconnect(); } catch {} }
 
 /* ---- pornirea ---- */
 function start(d) {

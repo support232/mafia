@@ -1,5 +1,5 @@
 /* Jocul se deschide și fără internet; când e internet, ia mereu versiunea nouă. */
-const C = 'mafia-d75ee0e0', F = ['./', 'voce.json?v=823b94c7', 'peerjs.min.js', 'qrcode.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const C = 'mafia-37e5d585', F = ['./', 'voce.json?v=823b94c7', 'peerjs.min.js', 'qrcode.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
