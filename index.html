@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Mafia, orașul doarme</title>
 <meta name="claude:search" content="Jocul de petrecere Mafia (Werewolf, Vârcolacii) pentru telefon, în română. Un judecător cu voce povestește, adoarme orașul și trezește pe rând mafia, doctorul și detectivul, cu telefonul pe masă. Poți și să dai telefonul din mână în mână sau să joci singur cu boți care acuză, mint și votează. Roluri secrete: mafiot, naș, detectiv, doctor, justițiar, nebun. Afiș din hârtie tăiată în roșu, negru și os, cu un oraș în care se sting ferestrele.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#c5202b">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mafia">
@@ -79,7 +79,22 @@ button.pl.on{background:var(--bone);color:var(--ink)}button.pl.on small{color:#6
 .cam b{position:absolute;left:0;bottom:0;z-index:2;background:var(--ink);padding:2px 7px 3px;font-size:14px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cam i{position:absolute;right:0;top:0;z-index:2;background:var(--ink);color:var(--dim);font-style:normal;font-size:13px;line-height:1.25;padding:1px 6px 2px}.cam i:empty{display:none}
 .cam::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none}.cam.talk::after{box-shadow:inset 0 0 0 3px var(--gold)}.cam.pick::after{box-shadow:inset 0 0 0 2px var(--red)}.cam.on::after{box-shadow:inset 0 0 0 5px var(--bone)}.cam.dead{opacity:.55}.cam.big{grid-column:1/-1}
 #ctl>div{display:flex;gap:8px;margin-top:8px}#ctl>p{margin-top:8px}.tg{flex:1;min-height:46px;background:var(--pan2);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:6px 8px}.tg[aria-pressed=false]{background:var(--dark)}.tg .ic{width:22px;height:22px}.tg:disabled{opacity:.45}
-.call .sky .in{min-height:154px;padding-bottom:84px}.call .town{width:213px;height:80px;margin-left:-107px}.call .disc{width:58px;height:58px;top:52px}.call .sky h1{font-size:clamp(27px,8vw,36px)}.call .sky .sub{font-size:15px;margin-top:3px}.call .feed{max-height:32vh;overflow:auto;overscroll-behavior:contain}.call .stamp{margin-bottom:10px}
+.call .sky .in{min-height:154px;padding-bottom:84px}.call .town{width:213px;height:80px;margin-left:-107px}.call .disc{width:58px;height:58px;top:52px}.call .sky h1{font-size:clamp(27px,8vw,36px)}.call .sky .sub{font-size:15px;margin-top:3px}.call .stamp{margin-bottom:10px}
+/* discuția pe mai multe telefoane: ecranul are exact înălțimea care se vede, mesajele se derulează singure, rândul de scris stă mereu jos */
+.chat{overflow:hidden}.chat #app{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);min-height:0;overflow:hidden}
+.chat .sky{clip-path:polygon(0 0,100% 0,100% 93%,0 100%)}.chat .town,.chat .disc{display:none}
+.chat .sky .in{min-height:0;padding:12px 64px 14px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.chat .sky h1{font-size:27px;max-width:none}.chat .sky .sub{font-size:16px;margin:0;max-width:none;text-align:right;white-space:nowrap}.chat #left{font:400 25px/1 Protest,sans-serif;font-variant-numeric:tabular-nums}.chat .menu{top:calc(2px + env(safe-area-inset-top,0px))}
+.chat #cams{flex:0 1 auto;min-height:100px;display:flex;flex-direction:column;padding:8px 16px}.chat #cams[hidden]{display:none}.chat #grid{min-height:0;overflow:auto;overscroll-behavior:contain}.chat #grid[data-n="2"] .cam{aspect-ratio:3/2}.chat #ctl{flex:none}
+.tg.q{flex:0 0 54px}.chat .tg{min-height:44px}.chat .tg .bust{width:32px;height:32px;flex:none}
+.chat main{flex:1 1 0;min-height:132px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding-top:4px;padding-bottom:6px}.chat .stamp{position:sticky;top:0;z-index:2;flex:none}
+.chat .feed{margin-top:auto;gap:6px}.chat .say{gap:7px;max-width:92%;animation:none}.chat .say:last-child{animation:in .28s}.chat .say .av{width:28px;height:28px}.chat .say p{font-size:16px;line-height:1.3;padding:5px 10px 6px;overflow-wrap:anywhere}.chat .say b{display:inline;margin-right:7px;font-size:15px}.chat .say.me .av,.chat .say.me b{display:none}
+.chat .foot{position:relative;flex:none;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px))}.wr{display:flex;gap:8px;align-items:flex-end;width:100%}.wr textarea{flex:1;height:48px}.wr textarea:focus-visible{outline-offset:-3px}.wr .go{flex:0 0 56px;min-height:48px;padding:0;display:grid;place-items:center}
+.qk{display:flex;gap:6px;width:100%}.qk .go{flex:1 1 auto!important;min-width:max-content;min-height:46px;font-size:clamp(15px,4.900vw,19px);padding:6px 7px;white-space:nowrap}
+.chat.call main{-webkit-mask-image:linear-gradient(transparent,#000 18px);mask-image:linear-gradient(transparent,#000 18px)}
+/* cât scrii: rămân oamenii într-un rând, mesajele și ce scrii */
+.kb .sky .in{padding-top:6px;padding-bottom:8px;padding-right:16px}.kb .sky h1{font-size:19px}.kb .sky .sub{font-size:14px}.kb #left{font-size:19px}.kb .menu,.kb #ctl,.kb .stamp,.kb .qk{display:none}
+.kb #cams{flex:none;min-height:0;padding:6px 16px 4px}.kb #grid{display:flex;gap:5px;overflow:auto hidden;scrollbar-width:none}.kb #grid .cam{flex:0 0 62px;height:46px;aspect-ratio:auto!important}.kb .cam b{font-size:12px;padding:0 4px 1px}.kb .cam i{display:none}.kb .cam .av{width:34px;height:34px}.kb main{min-height:0}.kb .foot{padding-bottom:8px}
+.tiny .sky,.tiny #cams{display:none}
 /* afișul de pornire */
 .home{display:flex;flex-direction:column;min-height:100%}
 .post{position:relative;flex:1 0 min(56vh,500px);background:var(--red);overflow:hidden;display:flex;flex-direction:column}#poster{flex:1;min-height:0;position:relative;margin-top:6px}.poster{position:absolute;inset:0 0 -1px;width:100%;height:calc(100% + 1px);overflow:visible}
@@ -90,7 +105,7 @@ button.pl.on{background:var(--bone);color:var(--ink)}button.pl.on small{color:#6
 .links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.links button,.tb{min-height:44px;padding:8px 14px;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 /* pregătirea */
 .nm{display:grid;grid-template-columns:46px minmax(0,1fr) 44px 44px;gap:6px;align-items:center;margin-bottom:7px}.nm .av{width:46px;height:46px;display:block}.nm .fc{padding:0;width:46px;height:46px}.nm.s{grid-template-columns:46px minmax(0,1fr)}
-input[type=text]{background:var(--pan);border:0;box-shadow:inset 0 -2px 0 var(--pan2);padding:10px 12px;min-height:48px;width:100%;font-size:17px;font-weight:700}input::placeholder{color:#a5847a;font-weight:500;opacity:1}
+input[type=text],textarea{background:var(--pan);border:0;box-shadow:inset 0 -2px 0 var(--pan2);padding:10px 12px;min-height:48px;width:100%;font-size:17px;font-weight:700}textarea{display:block;font-family:inherit;color:inherit;line-height:1.3;resize:none;border-radius:0;margin:0}input::placeholder,textarea::placeholder{color:#a5847a;font-weight:500;opacity:1}
 .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}.ib .ic{width:21px}.ib:disabled{opacity:.25}
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--pan2);width:100%;text-align:left;min-height:58px}.row .bust{width:44px;height:44px;flex:none}.row>div{flex:1}.row b{display:block;line-height:1.2}.row span{font-size:15px;color:var(--dim);line-height:1.3;display:block}
 .sw{width:54px;height:30px;flex:none;background:var(--pan2);position:relative;transition:background .2s}.sw::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;background:var(--dim);transition:transform .2s,background .2s}[aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{transform:translateX(24px);background:var(--bone)}
@@ -457,7 +472,7 @@ const posterSVG = () => `<svg class="poster" viewBox="0 88 400 332" preserveAspe
 <g transform="translate(72 148) scale(1.320)">${P('M2 214 L22 158 L70 136 L131 135 L178 156 L200 214Z', INK)}${P('M112 136 L131 135 L178 156 L200 214 L122 214Z', '#2c1216')}${P('M78 138 L101 162 L123 137 L112 214 L90 214Z', BONE)}${P('M95 158 L107 158 L113 214 L91 214Z', RED)}${P('M82 112 L118 112 L121 142 L101 156 L79 142Z', '#8d5138')}${P('M67 60 L133 58 L137 98 L121 125 L100 134 L79 126 L64 98Z', '#e2b58f')}${P('M104 58 L133 58 L137 98 L121 125 L100 134 L107 106 L97 100Z', '#a8664a')}${P('M63 94 L66 62 L133 60 L137 92 L100 79Z', '#3a1a17')}${P('M77 82 L90 80 L89 84 L79 86Z', BONE)}${P('M111 79 L124 81 L122 85 L112 84Z', BONE)}${P('M86 115 L114 110 L113 114 L88 119Z', INK)}
 ${P('M28 74 Q98 40 176 60 L171 77 Q100 61 33 90Z', INK)}${P('M60 64 L69 22 Q84 10 99 24 Q114 8 129 20 L140 58 Q98 48 60 64Z', INK)}${P('M60 64 L63 51 Q98 36 137 46 L140 58 Q98 48 60 64Z', RED)}${P('M99 24 Q114 8 129 20 L134 42 L112 41Z', '#3a1a20')}${P('M42 166 L53 156 L63 165 L59 178 L46 178Z', RED)}</g>
 ${P('M-1300 414 L-400 416 L120 410 L260 417 L800 409 L1700 414 V440 H-1300Z', INK)}</svg>`;
-const ICON = { menu: 'M4 6h16M4 12h16M4 18h16', x: 'M6 6l12 12M18 6L6 18', up: 'M12 19V6M6 11l6-6 6 6', back: 'M15 5l-7 7 7 7', plus: 'M12 5v14M5 12h14', mic: 'M12 3v10M8 7v4a4 4 0 0 0 8 0V7a4 4 0 0 0-8 0M5 11a7 7 0 0 0 14 0M12 18v3', cam: 'M3 7h12v10H3zM15 11l6-3v8l-6-3', eye: 'M3 12q9-10 18 0q-9 10-18 0M12 10.500v3' };
+const ICON = { menu: 'M4 6h16M4 12h16M4 18h16', x: 'M6 6l12 12M18 6L6 18', up: 'M12 19V6M6 11l6-6 6 6', back: 'M15 5l-7 7 7 7', plus: 'M12 5v14M5 12h14', send: 'M3.500 11L20.500 3.500l-6.500 17-3.500-7.500zM10.500 13l4-4', micx: 'M12 3v10M8 7v4a4 4 0 0 0 8 0V7a4 4 0 0 0-8 0M5 11a7 7 0 0 0 14 0M12 18v3M4 3l16 18', camx: 'M3 7h12v10H3zM15 11l6-3v8l-6-3M3 3l18 18', mic: 'M12 3v10M8 7v4a4 4 0 0 0 8 0V7a4 4 0 0 0-8 0M5 11a7 7 0 0 0 14 0M12 18v3', cam: 'M3 7h12v10H3zM15 11l6-3v8l-6-3', eye: 'M3 12q9-10 18 0q-9 10-18 0M12 10.500v3' };
 const ic = k => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="${ICON[k]}" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>`;
 
 /* ---------- Judecătorul: vocea și povestea ---------- */
@@ -706,8 +721,8 @@ const SCR = {
         f: (r === 'justitiar' ? go('actNo', spent ? 'Dorm' : 'Nu trag', spent ? '' : 'b') : '') + (spent ? '' : go('act', u.sel ? `${esc(nm(u.sel))}, gata` : 'Alege pe cineva', '', u.sel ? '' : 'disabled')) };
     }
     if (v.phase === 'morning') { const m = morningView(P, v.morning, v.o.reveal || !v.alive, v.n, storyKey(v)); return { day: 1, lights, h: m.h, sub: m.sub + (clock && ', discuția începe în ' + clock), b: m.b + (v.alive ? '' : ghost), f: skip + (shown() < 99 ? go('reveal', 'Arată tot', 'b') : boss ? go('next', v.over ? 'Vezi cine a câștigat' : 'La discuție') : '') }; }
-    if (v.phase === 'day') return { day: 1, lights, feed: 1, h: 'Cine minte?', sub: (S.mode === 'net' && !N.L.some(p => p.bot) ? 'Vorbiți, acuzați, apărați-vă.' : v.done ? 'S-a spus tot. Urmează votul.' : 'Ascultă, apoi vorbește.') + ' ' + clock, b: `${stamp}<div class="feed">${v.feed.map(f => `<div class="say${f.p === v.me ? ' me' : ''}">${avatar(P.find(p => p.id === f.p)?.look ?? 0)}<p><b>${esc(nm(f.p))}</b>${esc(f.x)}</p></div>`).join('') || `<p class="ln">${N?.home ? 'Vorbiți liber. Aici apare doar ce se scrie.' : 'Liniște la masă. Cineva trebuie să înceapă.'}</p>`}</div>`,
-      f: (v.alive ? (solo ? '' : `<input type="text" id="chat" maxlength="160" placeholder="Scrie ceva la masă" autocomplete="off" enterkeyhint="send" aria-label="Mesaj" style="flex:1 1 60%">${go('say', 'Spune', 'b', 'style="flex:0 1 100px;min-height:48px;font-size:19px"')}`) + (N?.home && !N.L.some(p => p.bot) ? '' : go('ask', 'Acuză', 'b', 'data-v="acc" style="flex:1 1 90px"') + go('ask', 'Apără', 'b', 'data-v="def" style="flex:1 1 90px"') + go('claim', 'Zi-ți rolul', 'b', 'style="flex:1 1 110px"')) : skip) + (boss ? go('vote', 'La vot', '', 'style="flex:1 1 100%"') : '') };
+    if (v.phase === 'day') return { day: 1, lights, feed: 1, chat: !solo, h: 'Cine minte?', sub: (!solo ? (v.done && N.L.some(p => p.bot) ? 'Urmează votul' : '') : v.done ? 'S-a spus tot. Urmează votul.' : 'Ascultă, apoi vorbește.') + ' ' + clock, b: `${N?.home ? '' : stamp}<div class="feed">${v.feed.map(f => `<div class="say${f.p === v.me ? ' me' : ''}">${avatar(P.find(p => p.id === f.p)?.look ?? 0)}<p><b>${esc(nm(f.p))}</b>${esc(f.x)}</p></div>`).join('') || `<p class="ln">${N?.home ? 'Vorbiți liber. Aici apare doar ce se scrie.' : 'Liniște la masă. Cineva trebuie să înceapă.'}</p>`}</div>`,
+      f: (v.alive ? (solo ? '' : `<div class="wr"><textarea id="chat" rows="1" maxlength="160" placeholder="Scrie ceva la masă" autocomplete="off" enterkeyhint="send" aria-label="Mesaj"></textarea>${go('say', ic('send'), '', 'aria-label="Trimite"')}</div>`) + (solo ? '' : '<div class="qk">') + (N?.home && !N.L.some(p => p.bot) ? '' : go('ask', 'Acuză', 'b', 'data-v="acc" style="flex:1 1 90px"') + go('ask', 'Apără', 'b', 'data-v="def" style="flex:1 1 90px"') + go('claim', 'Zi-ți rolul', 'b', 'style="flex:1 1 110px"')) : skip || (solo ? '' : '<div class="qk">')) + (boss ? go('vote', 'La vot', '', solo ? 'style="flex:1 1 100%"' : '') : '') + (solo ? '' : '</div>') };
     if (v.phase === 'vote') {
       if (!v.alive || v.acted) return { day: 1, lights, h: 'Se numără', sub: 'Un vot, și încă unul…', b: v.alive ? wait('Votul tău e în urnă.') : ghost + roster, f: skip };
       return { day: 1, lights, h: 'Cine pleacă?', sub: 'Un singur vot. ' + clock, b: picker(A.filter(t => t !== me), u.sel, t => t.role ? 'e cu tine' : v.seen.some(s => s.t === t.id) ? (v.seen.find(s => s.t === t.id).m ? 'e cu mafia' : 'pare cinstit') : ''), f: go('castNo', 'Nimeni', 'b') + go('cast', u.sel ? `Votez ${esc(nm(u.sel))}` : 'Alege pe cineva', '', u.sel ? '' : 'disabled') };
@@ -737,15 +752,28 @@ function render() {
   const home = S.scr === 'home'; $('#home').hidden = !home; $('#app').hidden = home;
   if (home) { set($('#modes'), MODES()); save(); cams(); return; }
   const v = SCR[S.scr](), at = S.scr + (S.g?.phase || V?.phase || '') + (S.u.step || '') + (S.u.i ?? '') + (S.u.who || '') + (S.u.res || '') + (V?.phase || '') + (V?.acted ? 1 : 0);
-  const chat = $('#chat')?.value, foc = document.activeElement?.id;
-  document.body.classList.toggle('day', !!v.day); document.body.classList.toggle('hush', !!v.hush); set($('#h'), esc(v.h).replace(/\bs-au?\b/g, '<span style="white-space:nowrap">$&</span>')); set($('#sub'), v.sub); set($('#main'), v.b); set($('#foot'), v.f ? `<div>${v.f}</div>` : '');
-  if (chat != null && $('#chat')) { $('#chat').value = chat; if (foc === 'chat') $('#chat').focus(); }
+  const old = $('#chat'), foc = document.activeElement === old, mn = $('#main'), end = S.u.end || !document.body.classList.contains('chat') || mn.scrollHeight - mn.scrollTop - mn.clientHeight < 70, top = mn.scrollTop;
+  document.body.classList.toggle('day', !!v.day); document.body.classList.toggle('hush', !!v.hush); document.body.classList.toggle('chat', !!v.chat); set($('#h'), esc(v.h).replace(/\bs-au?\b/g, '<span style="white-space:nowrap">$&</span>')); set($('#sub'), v.sub); set($('#main'), v.b); set($('#foot'), v.f ? `<div>${v.f}</div>` : '');
+  const box = $('#chat'); if (old && box && box !== old) { box.value = old.value; if (foc) box.focus(); grow(); }
   document.querySelectorAll('#wins path').forEach(p => p.classList.toggle('off', +p.dataset.w >= v.lights));
-  cams(); gate(); { const f = $('.call .feed'); if (f) f.scrollTop = 1e6; }
-  if (v.feed && S.u.fl !== V.feed.length && !document.body.classList.contains('call')) { S.u.fl = V.feed.length; requestAnimationFrame(() => scrollTo({ top: 1e6, behavior: 'smooth' })); }
+  cams(); gate(); fit(); if (v.chat) { mn.scrollTop = end ? 1e6 : top; S.u.end = 0; }
+  if (v.feed && !v.chat && S.u.fl !== V.feed.length) { S.u.fl = V.feed.length; requestAnimationFrame(() => scrollTo({ top: 1e6, behavior: 'smooth' })); }
   else if (at !== lastScr) scrollTo(0, 0);
   if ($('#cap')) $('#cap').textContent = J.now; lastScr = at; tick(); save(); drawQR();
 }
+/* cât din ecran se vede cu adevărat: pe iPhone tastatura acoperă pagina, nu o micșorează */
+let seen = innerHeight;
+const grow = () => { const e = $('#chat'); if (!e) return; e.style.height = '48px'; e.style.height = Math.min(112, Math.max(48, e.scrollHeight)) + 'px'; };
+function fit() {
+  const w = self.visualViewport, B = document.body.classList, on = B.contains('chat'); if (w && w.scale > 1.05) return;
+  const h = Math.round(w?.height || innerHeight), kb = on && document.activeElement?.id === 'chat' && h < 560, was = B.contains('kb'), mn = $('#main'), end = on && mn.scrollHeight - mn.scrollTop - mn.clientHeight < 70;
+  if (!kb) seen = h; const st = document.documentElement.style; st.setProperty('--vh', h + 'px'); st.setProperty('--vt', Math.round(w?.offsetTop || 0) + 'px');
+  B.toggle('kb', kb); B.toggle('tiny', kb && h < 250); if (kb !== was) { cams(); grow(); } if (end || (kb && !was)) mn.scrollTop = 1e6;
+}
+for (const t of [self.visualViewport, self]) { t?.addEventListener('resize', fit); t?.addEventListener('scroll', fit); }
+document.addEventListener('focusin', e => { if (e.target.id === 'chat') fit(); }); document.addEventListener('focusout', e => { if (e.target.id === 'chat') setTimeout(fit, 60); });
+document.addEventListener('mousedown', e => { if (e.target.closest('[data-a=say]')) e.preventDefault(); });   // tastatura rămâne deschisă după ce trimiți
+document.addEventListener('beforeinput', e => { if (e.target.id === 'chat' && /^insert(LineBreak|Paragraph)$/.test(e.inputType)) { e.preventDefault(); ACT.say(); } });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S.mode === 'net' ? { ...S, scr: 'home', g: null, u: {} } : S)); } catch {} };
 function tick() {
   const g = S.g, c = $('#clock'), l = $('#left');
@@ -1019,10 +1047,11 @@ function cams() {
     t.classList.toggle('me', mine); t.classList.toggle('dead', !!dead); t.classList.toggle('on', !!vote && S.u.sel === p.id); t.classList.toggle('pick', !!vote && !mine && !dead); t.classList.toggle('big', N.big === p.id && !vote);
   }
   for (const id in tiles) if (!ids.includes(id)) { tiles[id].remove(); if (!L.some(p => p.id === id) && !(live ? V.P : N.L).some(p => p.id === id)) delete tiles[id]; }
-  if (G._k !== ids.join()) { G._k = ids.join(); for (const id of ids) G.append(tiles[id]); playAll(); } G.dataset.n = ids.length < 5 || (ids.length < 7 && live && V.phase === 'day' && !N.L.some(p => p.bot)) ? 2 : ids.length < 10 ? 3 : 4;
+  if (G._k !== ids.join()) { G._k = ids.join(); for (const id of ids) G.append(tiles[id]); playAll(); } G.dataset.n = ids.length < 5 || (ids.length < 7 && live && V.phase === 'day' && !N.L.some(p => p.bot) && seen > 740) ? 2 : ids.length < 10 ? 3 : 4;
   const say = !live ? '' : night ? (!me.alive ? 'Aici vorbesc doar cei ieșiți din joc.' : maf(me) ? (alone ? 'Ești singur în mafie. Nimeni nu te vede și nu te aude.' : 'Vă vedeți și vă auziți doar voi, mafia.') : 'Noaptea, camerele și microfoanele orașului sunt oprite. Mafia vorbește fără tine.') : !me.alive && V.phase !== 'end' && !allow(N.me, N.L.find(p => p.id !== N.me && !p.bot && V.P.find(q => q.id === p.id)?.alive)?.id) ? 'Ai ieșit din joc. Îi vezi și îi auzi, dar ei pe tine nu.' : V.phase === 'verdict' && V.verdict?.out === N.me ? 'Ai ultimul cuvânt. Ceilalți te mai aud până vine noaptea.' : '';
-  const ctl = alone ? '' : M.on ? `<button class="tg" data-a="mic" aria-pressed="${M.mic}" ${M.a ? '' : 'disabled'}>${ic('mic')}${M.mic ? 'Microfon pornit' : 'Microfon oprit'}</button><button class="tg" data-a="cam" aria-pressed="${M.cam}" ${M.v ? '' : 'disabled'}>${ic('cam')}${M.cam ? 'Cameră pornită' : 'Cameră oprită'}</button>` : go('media', M.busy ? 'Aștept permisiunea…' : 'Pornește camera și microfonul', 'w', M.busy ? 'disabled' : '');
-  set($('#ctl'), (say ? `<p class="ln sm">${say}</p>` : '') + (M.err ? `<p class="sm">${esc(M.err)}</p>` : '') + (ctl ? `<div>${ctl}</div>` : ''));
+  const day = live && V.phase === 'day', pk = day && S.u.peek, role = day ? `<button class="tg" data-a="peek" aria-pressed="true">${pk ? bust(V.role) : ic('eye')}${pk ? ROLES[V.role].n : 'Rolul tău'}</button>` : '', q = (k, on, has, t) => `<button class="tg q" data-a="${k}" aria-pressed="${on}" aria-label="${t}" ${has ? '' : 'disabled'}>${ic(on ? k : k + 'x')}</button>`;
+  const ctl = day ? (M.on ? q('mic', M.mic, M.a, M.mic ? 'Oprește microfonul' : 'Pornește microfonul') + q('cam', M.cam, M.v, M.cam ? 'Oprește camera' : 'Pornește camera') : `<button class="tg" data-a="media" ${M.busy ? 'disabled' : ''} style="background:var(--bone);color:var(--ink);flex:1.400">${ic('cam')}${M.busy ? 'Aștept…' : 'Pornește video'}</button>`) + role : alone ? '' : M.on ? `<button class="tg" data-a="mic" aria-pressed="${M.mic}" ${M.a ? '' : 'disabled'}>${ic('mic')}${M.mic ? 'Microfon pornit' : 'Microfon oprit'}</button><button class="tg" data-a="cam" aria-pressed="${M.cam}" ${M.v ? '' : 'disabled'}>${ic('cam')}${M.cam ? 'Cameră pornită' : 'Cameră oprită'}</button>` : go('media', M.busy ? 'Aștept permisiunea…' : 'Pornește camera și microfonul', 'w', M.busy ? 'disabled' : '');
+  set($('#ctl'), (say ? `<p class="ln sm">${say}</p>` : '') + (M.err ? `<p class="sm">${esc(M.err)}</p>` : '') + (ctl ? `<div>${ctl}</div>` : '') + (pk ? `<p class="ln sm">${known(V.P, me, V.seen)}</p>` : ''));
 }
 setInterval(() => {                                    // cine vorbește; judecătorul se aude peste ceilalți
   if (!N?.m || $('#cams').hidden) return; const duck = J.busy ? .35 : 1;
@@ -1065,7 +1094,7 @@ const ACT = {
   claim() { sheet(`<h2>Ce rol spui că ai?</h2><p class="ln" style="margin-bottom:12px">Poți să și minți.</p><div class="stack">${go('claimD', 'Sunt detectivul', 'b')}${go('claimR', 'Sunt doctorul', 'b', 'data-v="doctor"')}${go('claimR', 'Sunt cetățean', 'b', 'data-v="cetatean"')}</div>`); },
   claimD() { askSheet('claimT', 'Pe cine spui că ai verificat?'); }, claimT(v) { const s = V.seen.find(x => x.t === v); sheet(`<h2>Ce spui despre ${esc(nm(v))}?</h2>${s ? `<p class="ln" style="margin-bottom:12px">Tu știi că ${s.m ? 'e cu mafia' : 'pare om cinstit'}.</p>` : ''}<div class="stack">${go('claimX', 'E cu mafia', '', `data-v="1${esc(v)}"`)}${go('claimX', 'E om cinstit', 'b', `data-v="0${esc(v)}"`)}</div>`); },
   claimX(v) { sheet(); send({ k: 'claim', r: 'detectiv', t: v.slice(1), m: v[0] === '1' }); }, claimR(v) { sheet(); send({ k: 'claim', r: v }); },
-  say() { const e = $('#chat'), x = e.value.trim(); if (x) { e.value = ''; send({ k: 'say', x }); } },
+  say() { const e = $('#chat'), x = e.value.trim(); if (x) { e.value = ''; grow(); S.u.end = 1; send({ k: 'say', x }); } },
   skip() { const g = S.g; let i = 0; clearTimeout(dt); while (g.phase !== 'end' && i++ < 400) { if (g.phase === 'night') E.resolveNight(g); else if (g.phase === 'day') { let k = 0; while (k++ < 40 && E.talk(g)); E.vote(g); } else if (g.phase === 'vote') E.resolveVote(g); else E.next(g); } snd(g.winner === 'm' ? 'lose' : 'win'); S.u.rev = 99; push(); announce(); },
   host() { hostRoom(); }, joinRoom() { const c = $('#code').value.trim().toUpperCase(); S.u.code = c; if (c.length !== 4) return toast('Codul are 4 litere.'); joinRoom(c); },
   addbot() { const n = BOTS.find(b => !N.L.some(p => p.name === b)); if (n && N.L.length < 16) N.L.push({ id: 'b' + Math.random().toString(36).slice(2, 7), name: n, bot: true, look: free(FACE[n]) }); tell(); }, unbot(v) { N.L = N.L.filter(p => p.id !== v); tell(); },
@@ -1077,8 +1106,8 @@ const ACT = {
   async share() { const web = /^http/.test(location.protocol), u = web ? link() : `Intră la Mafia, codul e ${N.code}`, d = web ? { title: 'Mafia', text: `Intră la Mafia, codul e ${N.code}`, url: u } : { text: u }; try { if (navigator.share) return await navigator.share(d); await navigator.clipboard.writeText(u); toast(web ? 'Link copiat.' : 'Cod copiat.'); } catch (e) { if (e.name !== 'AbortError') toast(u); } }
 };
 document.addEventListener('click', e => { if (e.target.id === 'sheet') return sheet(); const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a]?.(b.dataset.v); });
-document.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'name') S.names[+t.dataset.v] = t.value; if (k === 'me') S.me = t.value; if (t.id === 'code') S.u.code = t.value; if (k) save(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(); if (e.key === 'Enter') { if (e.target.id === 'chat') ACT.say(); else if (e.target.id === 'code') ACT.joinRoom(); else if (e.target.dataset.i === 'name') { const n = $('#n' + (+e.target.dataset.v + 1)); n ? n.focus() : e.target.blur(); } else if (e.target.dataset.i) e.target.blur(); } });
+document.addEventListener('input', e => { const t = e.target, k = t.dataset.i; if (k === 'name') S.names[+t.dataset.v] = t.value; if (k === 'me') S.me = t.value; if (t.id === 'code') S.u.code = t.value; if (t.id === 'chat') { if (/\n/.test(t.value)) t.value = t.value.replace(/\s*\n\s*/g, ' '); grow(); } if (k) save(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(); if (e.key === 'Enter') { if (e.target.id === 'chat') { if (!e.isComposing) { e.preventDefault(); ACT.say(); } } else if (e.target.id === 'code') ACT.joinRoom(); else if (e.target.dataset.i === 'name') { const n = $('#n' + (+e.target.dataset.v + 1)); n ? n.focus() : e.target.blur(); } else if (e.target.dataset.i) e.target.blur(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.scr === 'pass' || S.scr === 'live' || S.scr === 'lobby')) awake(true); });
 
 /* ---- pornirea ---- */
