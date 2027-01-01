@@ -763,7 +763,7 @@ function render() {
 }
 /* cât din ecran se vede cu adevărat: pe iPhone tastatura acoperă pagina, nu o micșorează */
 let seen = innerHeight;
-const grow = () => { const e = $('#chat'); if (!e) return; e.style.height = '48px'; e.style.height = Math.min(112, Math.max(48, e.scrollHeight)) + 'px'; };
+const grow = () => { const e = $('#chat'), m = $('#main'); if (!e) return; const end = m.scrollHeight - m.scrollTop - m.clientHeight < 70; e.style.height = '48px'; e.style.height = Math.min(112, Math.max(48, e.scrollHeight)) + 'px'; if (end && document.body.classList.contains('chat')) m.scrollTop = 1e6; };
 function fit() {
   const w = self.visualViewport, B = document.body.classList, on = B.contains('chat'); if (w && w.scale > 1.05) return;
   const h = Math.round(w?.height || innerHeight), kb = on && document.activeElement?.id === 'chat' && h < 560, was = B.contains('kb'), mn = $('#main'), end = on && mn.scrollHeight - mn.scrollTop - mn.clientHeight < 70;
@@ -1041,7 +1041,7 @@ function cams() {
   for (const p of L) if (!alone) {
     let t = tiles[p.id]; if (!t) { t = tiles[p.id] = document.createElement('button'); t.className = 'cam'; t.dataset.a = 'tile'; t.dataset.v = p.id; t.innerHTML = '<span class="fa"></span><b></b><i></i>'; }
     const f = flag(p.id), mine = p.id === N.me, m = N.m?.[p.id], dead = live && !p.alive, see = mine ? M.cam && !!M.v : !!f.cam && !!m?.st && allow(p.id, N.me);
-    set(t.querySelector('.fa'), avatar(p.look ?? 0, dead)); const nmx = p.name + (mine ? ' (tu)' : ''); if (t.children[t.children.length - 2].textContent !== nmx) t.querySelector('b').textContent = nmx;
+    set(t.querySelector('.fa'), avatar(p.look ?? 0, dead)); const nmx = mine && document.body.classList.contains('kb') ? 'Tu' : p.name + (mine ? ' (tu)' : ''); if (t.children[t.children.length - 2].textContent !== nmx) t.querySelector('b').textContent = nmx;
     const note = f.bot ? 'bot' : f.off ? 'deconectat' : !mine && !m?.ok ? 'se leagă…' : dead && !allow(p.id, N.me) ? 'a ieșit' : !f.mic && (mine ? M.on : f.cam) ? 'fără sunet' : ''; if (t.querySelector('i').textContent !== note) t.querySelector('i').textContent = note;
     const v = see ? vid(p.id) : null, had = t.querySelector('video'); if (v && had !== v) { had?.remove(); t.prepend(v); v.play().catch(() => {}); } else if (!v && had) had.remove();
     t.classList.toggle('me', mine); t.classList.toggle('dead', !!dead); t.classList.toggle('on', !!vote && S.u.sel === p.id); t.classList.toggle('pick', !!vote && !mine && !dead); t.classList.toggle('big', N.big === p.id && !vote);
